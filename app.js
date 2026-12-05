@@ -13,10 +13,10 @@ const session = require("express-session");
 // MongoDB Config
 const config = require("./config/database");
 
-// // Import book routes
-// var book_routes = require("./routes/books");
-// // Import user routes
-// var user_routes = require("./routes/users");
+// Import movie routes
+var movies_routes = require("./routes/movies");
+// Import authentication routes
+var auth_routes = require("./routes/auth");
 
 // Connect to database
 mongoose
@@ -76,8 +76,8 @@ app.get("*", function (req, res, next) {
   next();
 });
 
-// app.use("/users", user_routes);
-// app.use("/books", book_routes);
+app.use("/auth", auth_routes);
+app.use("/movies", movies_routes);
 
 app.use("/", async function (req, res) {
   res.render("index");

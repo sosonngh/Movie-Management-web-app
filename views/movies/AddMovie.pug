@@ -1,0 +1,35 @@
+extends ../layout
+
+block content
+  h1 Add Movie
+  if errors
+    .error-box 
+      ul 
+        each error in errors
+          li= error.msg
+  form(action='/movies/add' method='POST')
+    label(for='MovieTitle') Title
+    input#MovieTitle(type='text' name='title' maxLength="255", required)
+    br
+    label(for='MovieDirector') Director
+    input#MovieDirector(type='text' name='director' maxLength="255", required)
+    br
+    label(for='MovieReleaseYear') Release Year
+    input#MovieReleaseYear(type='number' name='releaseYear' min="1888", required)
+    br
+    label(for="rating") Rating (0–5)
+    input#rating(type="number" name="rating" min="1" max="5" step="0.1")
+    br
+    label(for='MovieLength') Movie Length (in minutes only)
+    input#MovieLength(type='number' name='length' min="1", required)
+    br
+    label(for='MovieDescription') Movie Description
+    textarea#MovieDescription(name='description' maxLength="5000", required)
+    br
+    label(for='MovieGenre') Genres:
+      for genre in genres
+        br
+        input.genre(name="genres" type="checkbox" value=genre)
+        label=genre
+    br
+    button(type='submit') Add Movie

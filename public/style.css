@@ -1,0 +1,24 @@
+/*basic style page*/
+
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  margin: 0;
+  background: #969696;
+}
+
+nav {
+  background: #51d7c3;
+  padding: 12px 20px;
+}
+
+nav a {
+  color: #676b6a;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+button {
+  background: black;
+  color: white;
+  border-radius: 5px;
+}
