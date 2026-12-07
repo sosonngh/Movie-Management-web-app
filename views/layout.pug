@@ -1,17 +1,38 @@
 doctype html
 html
     head
-        title= title
+        title Movie Management System
         link(rel='stylesheet', href='/style.css')
     body
-        nav 
-            a(href='/') Home
-            a(href='/movies') Movies
-            a(href='/addMovie') Add Movie 
-            a(href='/editMovie') Edit Movie
-            a(href='/details') Movie Details
-            a(href='/login') Login
-            a(href='/register') Register
-        main
+        nav
+            a(href='/' data-page='home') Home
+            a(href='/movies' data-page='movies') Movies
 
+            if user
+                a(href='/movies/add' data-page='add') Add Movie
+
+                a(href='/auth/logout') Logout
+            else
+                a(href='/auth/login' data-page='login') Login
+                a(href='/auth/register' data-page='register') Register
+
+        main
             block content
+
+        script.
+            const currentPath = window.location.pathname;
+
+            document.querySelectorAll('nav a[data-page]').forEach(link => {
+                const page = link.getAttribute('data-page');
+
+                if (
+                    (page === 'home' && currentPath === '/') ||
+                    (page === 'movies' && currentPath.startsWith('/movies') &&
+                        currentPath !== '/movies/add') ||
+                    (page === 'add' && currentPath === '/movies/add') ||
+                    (page === 'login' && currentPath === '/auth/login') ||
+                    (page === 'register' && currentPath === '/auth/register')
+                ) {
+                    link.classList.add('active');
+                }
+            });

@@ -1,0 +1,47 @@
+
+extends ../layout
+
+block content
+  h1 Edit Movie
+
+  if errors
+    .error-box
+      ul
+        each error in errors
+          li= error.msg
+
+  form(action='/movies/' + movie._id + '/edit' method='POST')
+    label(for='title') Movie Title
+    input#title(type='text' name='title' value=movie.title required maxlength='255')
+    br
+
+    label(for='director') Director
+    input#director(type='text' name='director' value=movie.director required maxlength='255')
+    br
+
+    label(for='releaseYear') Release Year
+    input#releaseYear(type='number' name='releaseYear' value=movie.releaseYear required min='1888')
+    br
+
+    label(for='length') Movie Length (in minutes)
+    input#length(type='number' name='length' value=movie.length required min='1')
+    br
+
+    label(for='description') Description
+    textarea#description(name='description' required)= movie.description
+    br
+
+    p Genres:
+    each genre in genres
+      label
+        input(type='checkbox' name='genres' value=genre checked=movie.genres.includes(genre))
+        | #{genre}
+      br
+
+    label(for='rating') Rating (1–5)
+    input#rating(type='number' name='rating' value=movie.rating min='1' max='5' step='0.1')
+    br
+
+    button(type='submit') Save Changes
+
+  a(href='/movies/' + movie._id) Cancel

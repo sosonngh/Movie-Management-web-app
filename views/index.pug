@@ -1,12 +1,20 @@
-extends layout 
+
+extends layout
 
 block content
   h1 Movie Management System
-  p A website to add and manage your favorite movies.   
-  ul
-    li: a(href='/movies') Movies
-    li: a(href='/addMovie') Add Movie
-    li: a(href='/editMovie') Edit Movie
-    li: a(href='/details') Movie Details
-    li: a(href='/login') Login
-    li: a(href='/register') 
+  p Welcome to the Movie Management System!
+  p Add, view, and manage your favourite movies.
+
+  a(href='/movies') View Movies
+
+  if user
+    p You are logged in.
+    p
+      a(href='/movies/add') Add Movie
+  else
+    p Please log in or register to add and manage movies.
+    p
+      a(href='/auth/login') Login
+    p
+      a(href='/auth/register') Register

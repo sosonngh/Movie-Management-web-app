@@ -1,0 +1,22 @@
+extends ../layout
+
+block content
+  h1 Movies
+  
+  if user
+    a(href='/movies/add') Add a Movie
+
+    if movies && movies.length > 0
+        each movie in movies
+            .movie-card
+                h2= movie.title
+                p Director: #{movie.director}
+                p Release Year: #{movie.releaseYear}
+                p Movie Length: #{movie.length} minutes
+                p Description: #{movie.description}
+                p Genre: #{movie.genres.join(', ')}
+                p Rating: #{movie.rating}
+                a(href='/movies/' + movie._id) View Details
+
+    else
+        p No movies found. Please add some movies.

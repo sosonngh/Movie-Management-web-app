@@ -1,24 +1,234 @@
-/*basic style page*/
+
+/* Main page style */
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     margin: 0;
-    background: #969696;
+    background: #e5e8e8;
+    color: #292d2d;
+    line-height: 1.6;
 }
 
+/* Navigation bar */
 nav {
-    background: #51D7C3;
-    padding: 12px 20px;
+    background: #55badb;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Website name on the left */
+nav::before {
+    content: "Movie Management System";
+    color: #183a45;
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: auto;
 }
 
 nav a {
-    color: #676B6A;
+    color: #183a45;
     text-decoration: none;
-    margin-right: 15px;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: 0.2s;
 }
 
-button {
-    background: black;
+nav a:hover {
+    background: #55badb;
     color: white;
-    border-radius: 5px;
+}
+
+nav a.active {
+    background: #32748a;
+    color: white;
+}
+
+/* Main content */
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+/* Headings */
+h1 {
+    font-size: 30px;
+    color: #263b38;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #263b38;
+}
+
+/* Paragraphs */
+p {
+    margin-bottom: 12px;
+}
+
+/* Forms */
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 1100px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+    margin: 20px auto;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #354440;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd4d1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fafafa;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #55badb;
+    box-shadow: 0 0 5px rgba(50, 144, 190, 0.4);
+}
+
+/* Genre checkboxes */
+input[type="checkbox"] {
+    width: auto;
+    margin: 0 8px 0 0;
+    vertical-align: middle;
+}
+
+label:has(input[type="checkbox"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 5px 15px 5px 0;
+    font-weight: normal;
+}
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Buttons */
+button {
+    background: #183a45;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #55badb;
+    transform: translateY(-2px);
+}
+
+/* Links inside main content */
+main a {
+    color: #55badb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main a:hover {
+    text-decoration: underline;
+}
+
+/* Add Movie link */
+main > a[href="/movies/add"] {
+    display: inline-block;
+    background: #263b38;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    margin: 10px 0 20px;
+    text-decoration: none;
+}
+
+main > a[href="/movies/add"]:hover {
+    background: #55badb;
+}
+
+/* Movie cards */
+.movie-card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.2s;
+}
+
+.movie-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+.movie-card h2 {
+    margin-top: 0;
+}
+
+/* Error messages */
+.error-box,
+.error {
+    background: #ffe2e2;
+    color: #a52222;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    nav::before {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    nav a {
+        padding: 8px;
+    }
+
+    main {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    form {
+        padding: 20px;
+    }
 }
