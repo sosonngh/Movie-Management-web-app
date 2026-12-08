@@ -99,6 +99,7 @@ router
       movie.releaseYear = req.body.releaseYear;
       movie.genres = req.body.genres;
       movie.rating = req.body.rating;
+      movie.posterURL = req.body.posterURL; // Save the poster image URL when adding a movie
       movie.ownerID = req.user._id;
 
       // Save movie to MongoDB
@@ -209,6 +210,7 @@ router
       movie.releaseYear = req.body.releaseYear;
       movie.genres = req.body.genres;
       movie.rating = req.body.rating;
+      movie.posterURL = req.body.posterURL; // Save the poster image URL when editing a movie
 
       let query = { _id: req.params.id };
       console.log(query);

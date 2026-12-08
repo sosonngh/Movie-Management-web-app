@@ -8,6 +8,11 @@ const movieSchema = new mongoose.Schema(
     releaseYear: { type: Number, required: true, validate: Number.isInteger },
     genres: { type: [String], required: true },
     rating: { type: Number, min: 1, max: 5 },
+    posterURL: {
+    type: String,
+    trim: true,
+    default: ""
+    }, // Save the poster image URL when editing a movie
     ownerID: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

@@ -1,30 +1,38 @@
 doctype html
 html
     head
+        // Page title and link to the CSS file
         title Movie Management System
         link(rel='stylesheet', href='/style.css')
     body
+        // Navigation bar
         nav
             a(href='/' data-page='home') Home
             a(href='/movies' data-page='movies') Movies
 
+            // Shows different navigation links depending on login status
             if user
                 a(href='/movies/add' data-page='add') Add Movie
 
+                // Link to log out
                 a(href='/auth/logout') Logout
             else
+                // Login and registration links for users who are not logged in
                 a(href='/auth/login' data-page='login') Login
                 a(href='/auth/register' data-page='register') Register
 
+        // Main area where each page's content is displayed
         main
             block content
 
+        // JavaScript to highlight the current page in the navigation bar
         script.
             const currentPath = window.location.pathname;
 
             document.querySelectorAll('nav a[data-page]').forEach(link => {
                 const page = link.getAttribute('data-page');
 
+                // Checks which page is open and adds the active class to its link
                 if (
                     (page === 'home' && currentPath === '/') ||
                     (page === 'movies' && currentPath.startsWith('/movies') &&

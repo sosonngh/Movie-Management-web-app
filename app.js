@@ -17,6 +17,7 @@ const config = require("./config/database");
 var movies_routes = require("./routes/movies");
 // Import authentication routes
 var auth_routes = require("./routes/auth");
+const Movie = require("./models/Movie");
 
 // Connect to database
 mongoose
@@ -79,8 +80,17 @@ app.get("*", function (req, res, next) {
 app.use("/auth", auth_routes);
 app.use("/movies", movies_routes);
 
-app.use("/", async function (req, res) {
-  res.render("index");
+// NEW home route with movies for the carousel
+app.get("/", async (req, res) => {
+  try {
+    const movies = await Movie.find({ posterURL: { $nin: ["", null] } })
+      .sort({ createdAt: -1 })
+      .limit(10);
+    res.render("index", { movies });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Could not load movies");
+  }
 });
 
 // Set constant for port

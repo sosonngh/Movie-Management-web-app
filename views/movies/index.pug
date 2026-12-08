@@ -1,22 +1,35 @@
+
 extends ../layout
 
 block content
+  // Page heading
   h1 Movies
-  
+
+  // Shows the Add Movie link if the user is logged in
   if user
     a(href='/movies/add') Add a Movie
 
-    if movies && movies.length > 0
-        each movie in movies
-            .movie-card
-                h2= movie.title
-                p Director: #{movie.director}
-                p Release Year: #{movie.releaseYear}
-                p Movie Length: #{movie.length} minutes
-                p Description: #{movie.description}
-                p Genre: #{movie.genres.join(', ')}
-                p Rating: #{movie.rating}
-                a(href='/movies/' + movie._id) View Details
+  // Checks if there are any movies to display
+  if movies && movies.length > 0
+    each movie in movies
+      .movie-card
 
-    else
-        p No movies found. Please add some movies.
+        // Displays the movie poster if a URL is available
+        if movie.posterURL
+          img.movie-poster(
+            src=movie.posterURL
+            alt=movie.title + ' poster'
+            onerror="this.style.display='none'"
+          )
+
+        // Displays the movie information
+        h2= movie.title
+        p Director: #{movie.director}
+        p Release Year: #{movie.releaseYear}
+        p Length: #{movie.length} minutes
+
+        // Link to view more information about the movie
+        a(href='/movies/' + movie._id) More Info
+  else
+    // Message shown when there are no movies
+    p No movies have been added yet.

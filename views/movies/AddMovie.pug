@@ -1,35 +1,80 @@
+
 extends ../layout
 
 block content
+  // Page heading
   h1 Add Movie
+
+  // Shows any errors if the movie information is not valid
   if errors
-    .error-box 
-      ul 
+    .error-box
+      ul
         each error in errors
           li= error.msg
+
+  // Form to enter the movie information
   form(action='/movies/add' method='POST')
     label(for='MovieTitle') Title
-    input#MovieTitle(type='text' name='title' maxLength="255", required)
+    input#MovieTitle(type='text' name='title' maxlength='255' required)
     br
+
     label(for='MovieDirector') Director
-    input#MovieDirector(type='text' name='director' maxLength="255", required)
+    input#MovieDirector(type='text' name='director' maxlength='255' required)
     br
+
     label(for='MovieReleaseYear') Release Year
-    input#MovieReleaseYear(type='number' name='releaseYear' min="1888", required)
+    input#MovieReleaseYear(type='number' name='releaseYear' min='1888' required)
     br
-    label(for="rating") Rating (0–5)
-    input#rating(type="number" name="rating" min="1" max="5" step="0.1")
+
+    label(for='rating') Rating (0–5)
+    input#rating(type='number' name='rating' min='1' max='5' step='0.1')
     br
+
     label(for='MovieLength') Movie Length (in minutes only)
-    input#MovieLength(type='number' name='length' min="1", required)
+    input#MovieLength(type='number' name='length' min='1' required)
     br
+
     label(for='MovieDescription') Movie Description
-    textarea#MovieDescription(name='description' maxLength="5000", required)
+    textarea#MovieDescription(name='description' maxlength='5000' required)
     br
-    label(for='MovieGenre') Genres:
-      for genre in genres
-        br
-        input.genre(name="genres" type="checkbox" value=genre)
-        label=genre
+
+    // Optional field to add a movie poster image
+    label(for='posterURL') Poster Image URL (optional)
+    input#posterURL(type='url' name='posterURL' placeholder='Paste poster image URL here')
+    //when adding the URL it needs to come from copy image address when you right click on the image in google.
+    // Displays a preview of the poster image
+    img#posterPreview(src='' alt='Movie poster preview' style='display:none; max-width:200px; margin:10px 0; border-radius:8px;')
+
     br
+
+    // Lets the user select the movie genres
+    p Genres:
+    each genre in genres
+      label
+        input.genre(name='genres' type='checkbox' value=genre)
+        | #{genre}
+      br
+
+    // Button to submit the new movie
     button(type='submit') Add Movie
+
+  // Shows a preview when a poster URL is entered
+  script.
+    const posterInput = document.getElementById('posterURL');
+    const posterPreview = document.getElementById('posterPreview');
+
+    posterInput.addEventListener('input', function() {
+      const url = posterInput.value.trim();
+
+      if (url) {
+        posterPreview.src = url;
+        posterPreview.style.display = 'block';
+      } else {
+        posterPreview.style.display = 'none';
+      }
+    });
+
+    // Hides the preview if the image URL does not work
+    posterPreview.addEventListener('error', function() {
+      posterPreview.style.display = 'none';
+    });

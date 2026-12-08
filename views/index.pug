@@ -2,19 +2,32 @@
 extends layout
 
 block content
-  h1 Movie Management System
-  p Welcome to the Movie Management System!
-  p Add, view, and manage your favourite movies.
+  // Main welcome section
+  .hero
+    h1 Your movies, all in one place
+    p Add, view and manage your favourite movies.
 
-  a(href='/movies') View Movies
+    // Link to view all movies
+    a.button(href='/movies') View movies
 
-  if user
-    p You are logged in.
-    p
-      a(href='/movies/add') Add Movie
-  else
-    p Please log in or register to add and manage movies.
-    p
-      a(href='/auth/login') Login
-    p
-      a(href='/auth/register') Register
+    // Shows different links depending on whether the user is logged in
+    if user
+      a.button.secondary(href='/movies/add') Add movie
+    else
+      a.button.secondary(href='/auth/login') Log in
+
+      // Link for new users to create an account
+      p
+        | New here? 
+        a(href='/auth/register') Create an account
+
+    // Shows recently added movies if there are any
+    if movies && movies.length
+      h2 Recently added
+
+        // Carousel that displays the movie posters
+        .carousel
+          each movie in movies
+            // Links each poster to its movie details page
+            a(href='/movies/' + movie._id)
+              img(src=movie.posterURL, alt=movie.title)

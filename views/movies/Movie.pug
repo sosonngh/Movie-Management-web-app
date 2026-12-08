@@ -1,20 +1,34 @@
+
 extends ../layout
 
 block content
-h1= movie.title
+  // Displays the movie title
+  h1= movie.title
 
-  p Director: #{movie.director}
-  p Release Year: #{movie.releaseYear}
-  p Movie Length: #{movie.length}
-  p Description: #{movie.description}
-  p Genre: #{movie.genres.join(', ')}
-  p Rating: #{movie.rating}
+  // Section containing the movie poster and details
+  .movie-detail
+    // Displays the poster if the movie has an image URL
+    if movie.posterURL
+      img.movie-poster(src=movie.posterURL, alt=`Poster for ${movie.title}`)
 
+    // Displays the movie information
+    .movie-info
+      p #{movie.description}
+      p Director: #{movie.director}
+      p Release year: #{movie.releaseYear}
+      p Length: #{movie.length} minutes
+      p Genre: #{movie.genres.join(', ')}
+      p Rating: #{movie.rating || 'Not rated'}
+
+  // Checks if the logged-in user owns this movie
   if user && movie.ownerID && user._id.toString() === movie.ownerID.toString()
-    a(href='/movies/' + movie._id + '/edit') Edit Movie
+    // Link to edit the movie
+    a.button(href='/movies/' + movie._id + '/edit') Edit movie
 
-    button#deleteMovie(type='button') Delete Movie
+    // Button to delete the movie
+    button#deleteMovie(type='button') Delete movie
 
+    // JavaScript that handles deleting the movie
     script.
       document.getElementById('deleteMovie').addEventListener('click', async () => {
         if (!confirm('Are you sure you want to delete this movie?')) return;
@@ -23,6 +37,7 @@ h1= movie.title
           method: 'DELETE'
         });
 
+        // Sends the user back to the movie list if deletion works
         if (response.ok) {
           window.location.href = '/movies';
         } else {
@@ -30,4 +45,5 @@ h1= movie.title
         }
       })
 
-  a(href='/movies') Back to Movies
+  // Link to return to the movies page
+  a.button.secondary(href='/movies') Back to movies
