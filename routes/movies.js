@@ -80,9 +80,9 @@ router
 
     await check("genres", "Genre is required").notEmpty().run(req);
 
-    await check("rating", "Rating must be between 0 and 5")
+    await check("rating", "Rating must be between 1 and 5")
       .optional({ values: "falsy" })
-      .isInt({ min: 0, max: 5 })
+      .matches(/^(?:[1-4](?:\.\d)?|5(?:\.0)?)$/)
       .run(req);
 
     // Get validation errors
@@ -190,9 +190,9 @@ router
 
     await check("genres", "Genre is required.").notEmpty().run(req);
 
-    await check("rating", "Rating must be between 1 and 5.")
+    await check("rating", "Rating must be between 1 and 5")
       .optional({ values: "falsy" })
-      .isInt({ min: 1, max: 5 })
+      .matches(/^(?:[1-4](?:\.\d)?|5(?:\.0)?)$/)
       .run(req);
 
     // Get validation errors

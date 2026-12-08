@@ -93,7 +93,11 @@ router
 router
   .route("/login")
   .get((req, res) => {
-    res.render("auth/login");
+    const messages = req.session.messages || [];
+    req.session.messages = [];
+    res.render("auth/login", {
+      errors: messages.map((msg) => ({ msg })),
+    });
   })
   .post(async (req, res, next) => {
     // Check form elements are submitted and valid

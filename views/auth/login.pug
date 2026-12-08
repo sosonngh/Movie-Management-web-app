@@ -6,8 +6,11 @@ block content
   h1 Login
 
   // Displays an error message if login fails
-  if error
-    p.error= error
+  if errors && errors.length > 0
+    .error-box
+      ul
+        each error in errors
+          li= error.msg
 
   // Login form where users enter their information
   form(action='/auth/login' method='POST')

@@ -6,8 +6,11 @@ block content
   h1 Register
 
   // Displays an error if registration does not work
-  if error
-    p.error= error
+  if errors && errors.length > 0
+    .error-box
+      ul
+        each error in errors
+          li= error.msg
 
   // Registration form for new users
   form(action='/auth/register' method='POST')
