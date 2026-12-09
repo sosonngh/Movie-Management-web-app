@@ -1,0 +1,13 @@
+extends ./layout
+
+block content
+  // Displays the access denied message
+  h1 Access Denied
+
+  // Section containing the access denied message
+  .movie-detail
+    .movie-info
+      p You do not have permission to access this page.
+
+  // Link to return to the movies page
+  a.button.secondary(href='/movies') Back to movies

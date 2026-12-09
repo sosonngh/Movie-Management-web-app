@@ -21,7 +21,7 @@ block content
       p Rating: #{movie.rating || 'Not rated'}
 
   // Checks if the logged-in user owns this movie
-  if user && movie.ownerID && user._id.toString() === movie.ownerID.toString()
+  if user && ((movie.ownerID && user._id.toString() === movie.ownerID.toString()) || (user.role === 'admin'))
     // Link to edit the movie
     a.button(href='/movies/' + movie._id + '/edit') Edit movie
 

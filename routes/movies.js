@@ -137,8 +137,8 @@ router
     if (!movie) {
       return res.send("Could not find movie");
     }
-    if (!movie.ownerID.equals(req.user._id)) {
-      return res.status(403).send("You can't edit this movie.");
+    if (!movie.ownerID.equals(req.user._id) && req.user.role !== "admin") {
+      return res.render("AccessDenied");
     }
     res.render("movies/EditMovie", {
       movie: movie,
@@ -154,8 +154,8 @@ router
     if (!movie_db) {
       return res.send("Could not find movie");
     }
-    if (!movie_db.ownerID.equals(req.user._id)) {
-      return res.status(403).send("You can't edit this movie.");
+    if (!movie_db.ownerID.equals(req.user._id) && req.user.role !== "admin") {
+      return res.render("AccessDenied");
     }
 
     await check("title", "Title is required.").notEmpty().run(req);
@@ -213,7 +213,6 @@ router
       movie.posterURL = req.body.posterURL; // Save the poster image URL when editing a movie
 
       let query = { _id: req.params.id };
-      console.log(query);
 
       // Update movie in MongoDB
       let result = await Movie.updateOne(query, movie);
@@ -254,8 +253,8 @@ router
     if (!movie) {
       return res.send("Could not find movie");
     } else {
-      if (!movie.ownerID.equals(req.user._id)) {
-        return res.status(403).send("You can't delete this movie.");
+      if (!movie.ownerID.equals(req.user._id) && req.user.role !== "admin") {
+        return res.render("AccessDenied");
       }
     }
 
